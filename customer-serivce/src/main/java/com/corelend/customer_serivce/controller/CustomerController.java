@@ -1,8 +1,11 @@
 package com.corelend.customer_serivce.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.corelend.customer_serivce.dto.CustomerRequest;
 import com.corelend.customer_serivce.dto.CustomerResponse;
 import com.corelend.customer_serivce.service.CustomerService;
 
@@ -15,12 +18,18 @@ public class CustomerController {
 		this.customerService = customerService;
 	}
 	
-	
-	
 	@GetMapping("/customers")
 	public CustomerResponse getCustomer() {
 		return customerService.getCustomer();
 	
 }
+	@PostMapping("/customers")
+	public CustomerResponse createCustomer(@RequestBody CustomerRequest request) {
+		
+		return customerService.createCustomer(request);
+		
+	}
+	
+	
 }
 

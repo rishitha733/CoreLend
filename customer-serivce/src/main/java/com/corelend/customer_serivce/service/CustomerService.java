@@ -1,7 +1,10 @@
 package com.corelend.customer_serivce.service;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 
+import com.corelend.customer_serivce.dto.CustomerRequest;
 import com.corelend.customer_serivce.dto.CustomerResponse;
 import com.corelend.customer_serivce.entity.Customer;
 import com.corelend.customer_serivce.repository.CustomerRepository;
@@ -26,8 +29,23 @@ public class CustomerService {
 				customer.getName(),
 				customer.getEmail()
 				);
-				
+						
+	}
+	public CustomerResponse createCustomer(CustomerRequest request) {
 		
+		Customer customer = new Customer();
+		
+		customer.setName(request.getName());
+		customer.setEmail(request.getEmail());
+		customer.setPhone(request.getPhone());
+		customer.setPan(request.getPan());
+		customer.setCreated_At(LocalDateTime.now());
+		
+		Customer savedCustomer = customerRepository.save(customer);
+		return new CustomerResponse(
+				savedCustomer.getId(),
+				savedCustomer.getName(),
+				savedCustomer.getEmail());			
 	}
 }
 
