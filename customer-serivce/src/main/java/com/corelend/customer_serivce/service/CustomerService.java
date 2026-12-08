@@ -47,6 +47,16 @@ public class CustomerService {
 				savedCustomer.getName(),
 				savedCustomer.getEmail());			
 	}
+	public CustomerResponse getCustomerByID(Long id) {
+		
+		Customer customer = customerRepository.findById(id).orElseThrow();
+			
+		return new CustomerResponse(
+				customer.getId(),
+				customer.getName(),
+				customer.getEmail());
+		
+	}
 }
 
 
